@@ -1,0 +1,3 @@
+# Live entities are held in memory only, never persisted, and read-only
+
+Live entities arrive at about 3 Hz from a live ingest endpoint on the GCS or the Data Center. They are kept in memory only — never written to SQLite or PostgreSQL — and reappear after a restart when the feed resumes. Nobody can edit them, the Owner included; `source` is presentation only, while the Owner (whoever ingested it) controls Sync to Remote and housekeeping. When a feed stops the entity is marked Stale and then removed by the Owner's housekeeping policy. They may Sync to Remote at the full rate, and can be cloned into an editable static entity.

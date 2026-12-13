@@ -1,0 +1,3 @@
+# C#/.NET with REST + SignalR, SQLite on GCS, PostgreSQL in the Data Center
+
+The team works in C#, GCSs move from Windows to Linux, and existing infrastructure is REST + WebSocket. The services are built on .NET 10 / ASP.NET Core, with REST for CRUD and SignalR over WebSockets for subscriptions, live updates and shared UI state — chosen over plain WebSockets to gain SignalR's reconnect and grouping, with official .NET and Java clients. GCSs store static entities in embedded SQLite and run as a native Windows Service (systemd later); the Data Center runs the Remote Entities Service and PostgreSQL under Docker Compose. Discovery uses mDNS/DNS-SD.

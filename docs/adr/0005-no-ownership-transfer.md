@@ -1,0 +1,3 @@
+# No ownership transfer; the Management Tool cannot reassign owners or GCS IDs
+
+An entity's Owner never changes. If a GCS is gone for good, its remote entities stay read-only until the Management Tool removes them; other GCSs Clone them to continue the work. The Management Tool may only view remote entities, query the database and remove entities. When it removes a synced entity, the Owner keeps its local copy and Sync to Remote is switched off, and offline edits do not resurrect it. GCS IDs come from each GCS's local configuration; duplicate IDs are an accepted risk until security is designed.
